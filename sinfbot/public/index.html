@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yangi yil viktorinasi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0f4a35;--bg2:#06241a;--card:rgba(255,255,255,.075);--line:rgba(255,255,255,.14);--ink:#f8f3e6;--mute:#a8c8b8;--red:#e63946;--gold:#ffd166;--ok:#5bd68a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% 0%,var(--bg1),var(--bg2) 70%) fixed;color:var(--ink);font:500 16px/1.4 Manrope,system-ui,sans-serif;overflow-x:hidden}
+#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 34px) 14px calc(env(safe-area-inset-bottom,0px) + 96px)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.snow span{position:absolute;top:-24px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) translateX(26px)}}
+.lights{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-around;pointer-events:none;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(#06241acc,transparent)}
+.lights i{width:9px;height:14px;margin-top:6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:tw 1.8s ease-in-out infinite}
+.lights i:nth-child(4n+1){background:var(--red);box-shadow:0 0 10px var(--red)}
+.lights i:nth-child(4n+2){background:var(--gold);box-shadow:0 0 10px var(--gold);animation-delay:.4s}
+.lights i:nth-child(4n+3){background:var(--ok);box-shadow:0 0 10px var(--ok);animation-delay:.8s}
+.lights i:nth-child(4n){background:#6ec1ff;box-shadow:0 0 10px #6ec1ff;animation-delay:1.2s}
+@keyframes tw{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.snow,.lights i{animation:none}.snow span{animation:none}}
+.wrap{position:relative;z-index:2}
+.head{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1f7a52,#c1121f);border-radius:20px;padding:12px 14px;margin-bottom:12px;box-shadow:0 8px 24px #0006}
+.logo{width:48px;height:48px;border-radius:14px;background:#fff2;display:grid;place-items:center;font-size:28px}
+.head b{display:block;font-family:Unbounded,system-ui,sans-serif;font-size:15px;letter-spacing:.3px}
+.head small{color:#ffe8c8;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;backdrop-filter:blur(6px)}
+h2{font-family:Unbounded,system-ui,sans-serif;font-size:21px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--mute)}
+.big{font-size:46px;text-align:center;margin:6px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{background:#ffffff1c;border-radius:99px;padding:4px 12px;font-weight:800;color:var(--gold)}
+.bar{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:12px 0 16px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--red))}
+.q{font-size:20px;font-weight:800;line-height:1.3;margin-bottom:14px}
+button,input{font:inherit;font-weight:800;width:100%;border-radius:14px;border:2px solid var(--line);padding:14px;color:var(--ink);background:#ffffff12}
+input{margin-bottom:10px;text-align:center;letter-spacing:4px;font-size:22px}
+button{cursor:pointer}
+button.main{background:linear-gradient(135deg,var(--gold),#f4a259);color:#3a1d00;border:0;font-family:Unbounded,system-ui,sans-serif}
+button.opt{text-align:left;margin-bottom:10px}
+button.opt.sel{border-color:var(--gold);background:#ffd16626}
+button:disabled{opacity:.7}
+.list .r{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .r:last-child{border:0}.list .me{color:var(--gold);font-weight:800}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-family:Unbounded,system-ui,sans-serif;font-size:22px;color:var(--gold)}
+.rv{padding:10px 0;border-bottom:1px solid var(--line)}.rv:last-child{border:0}
+.good{color:var(--ok)}.bad{color:#ff8a8a}
+nav{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-width:500px;margin:0 auto;z-index:7;display:flex;gap:6px;padding:6px;border-radius:22px;background:linear-gradient(135deg,#b3101f,#7a0c14);box-shadow:0 8px 24px #000a}
+nav button{border:0;background:none;padding:9px 4px;font-size:12px;border-radius:16px;color:#ffe3d0}
+nav button b{display:block;font-size:20px;line-height:1.1}
+nav button.on{background:#ffd16633;color:#fff}
+.txt{display:block;margin-bottom:10px;text-align:left;letter-spacing:0;font-size:16px}
+.code-in{text-align:center;letter-spacing:6px;font-size:24px}
+.code{font-family:Unbounded,system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:6px;text-align:center;background:linear-gradient(135deg,var(--gold),#f4a259);color:#3a1d00;border-radius:16px;padding:12px;margin:8px 0 12px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+button.chip{padding:11px 4px;font-size:14px}button.chip.on{background:var(--gold);color:#3a1d00;border-color:var(--gold)}
+button.mini{width:auto;padding:6px 12px;border-radius:10px;font-size:15px}.okb{background:#2e9e5f55}.nob{background:#e6394655}
+.badge{background:#e6394633;color:#ff9a9a;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:800}
+.warn{background:#e639462e;border:1px solid #e6394688;border-radius:16px;padding:12px;margin-bottom:12px;color:#ffd0d0;font-weight:700}
+.pre{white-space:pre-wrap;color:var(--ink)}
+button.link{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;margin-top:6px}
+button.main:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="lights" id="lights"></div>
+<div id="app" class="wrap">
+  <div class="head"><div class="logo">🎄</div><div><b>YANGI YIL VIKTORINASI</b><small id="sub">Yangi yil muborak! ✨</small></div></div>
+  <main id="main"></main>
+</div>
+<nav id="nav"></nav>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+try { tg.ready(); tg.expand(); tg.setHeaderColor("#0f4a35"); tg.setBackgroundColor("#06241a"); } catch (e) {}
+const $ = (s) => document.querySelector(s), main = $("#main"), initData = tg ? tg.initData : "";
+const esc = (s) => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fmt = (ms) => (ms / 1000).toFixed(1).replace(".", ",");
+const MED = ["🥇", "🥈", "🥉"];
+let ME = null, S = { state: "loading" }, T = { state: "none" }, RL = [], tab = "game", tick = null, poll = null, armed = false, inFs = false, sending = false, level = 1, note = "";
+
+for (let i = 0; i < 30; i++) { const f = document.createElement("span"); f.textContent = "❄"; f.style.left = Math.random() * 100 + "%"; f.style.fontSize = 10 + Math.random() * 14 + "px"; f.style.animationDuration = 7 + Math.random() * 9 + "s"; f.style.animationDelay = -Math.random() * 12 + "s"; $("#snow").appendChild(f); }
+$("#lights").innerHTML = "<i></i>".repeat(16);
+
+async function api(a, body) {
+  const r = await fetch("/api/" + a, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData, ...body }) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+/* --- To'liq ekran --- */
+const isFs = () => (tg && typeof tg.isFullscreen === "boolean" ? tg.isFullscreen : !!document.fullscreenElement);
+const canFs = () => !!((tg && tg.requestFullscreen) || document.documentElement.requestFullscreen);
+function goFs() { try { if (tg && tg.requestFullscreen) tg.requestFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} }
+function exitFs() { try { if (tg && tg.exitFullscreen) tg.exitFullscreen(); else if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+async function report() { try { S = await api("viol"); } catch (e) {} if (S.state === "kicked") armed = false; render(); }
+function fsChanged() {
+  const f = isFs();
+  if (f) inFs = true; else if (inFs && armed) { inFs = false; report(); return; } else inFs = false;
+  if (S.state === "play" || S.state === "ready") render();
+}
+try { tg.onEvent("fullscreenChanged", fsChanged); tg.onEvent("fullscreenFailed", () => { armed = false; note = "Qurilmangiz to‘liq ekranni qo‘llamaydi, nazorat o‘chiq."; render(); }); } catch (e) {}
+document.addEventListener("fullscreenchange", fsChanged);
+
+/* --- Yuklash --- */
+async function boot() {
+  if (!initData) return render();
+  try { ME = await api("me"); } catch (e) { ME = null; }
+  if (ME && ME.teacher) loadT(); else loadS();
+}
+async function loadT() {
+  clearTimeout(poll);
+  try { RL = (await api("roster")).list; T = await api("tstate"); } catch (e) {}
+  render(); poll = setTimeout(loadT, 2000);
+}
+async function loadS() {
+  clearTimeout(poll);
+  try { if (ME && ME.reg && ME.reg.status === "ok") S = await api("state"); else ME = await api("me"); } catch (e) { S = { state: "error" }; }
+  render(); if (S.state !== "play") poll = setTimeout(loadS, 2500);
+}
+function nav() {
+  const t = ME && ME.teacher, pend = RL.filter((x) => x.status === "pending").length;
+  const items = t ? [["game", "🎁", "O‘YIN"], ["class", "👥", "SINF" + (pend ? " (" + pend + ")" : "")]] : [["game", "🎁", "O‘YIN"], ["rank", "🏆", "REYTING"], ["me", "🎅", "KABINET"]];
+  $("#nav").innerHTML = items.map(([k, e, n]) => `<button data-t="${k}" class="${tab === k ? "on" : ""}"><b>${e}</b>${n}</button>`).join("");
+  document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => { tab = b.dataset.t; render(); }));
+}
+function render() {
+  clearInterval(tick); nav();
+  if (armed && S.state !== "play" && S.state !== "ready") { armed = false; exitFs(); }
+  const c = (ME && ME.teacher ? T.code : S.code);
+  $("#sub").textContent = c ? "Kod: " + c : "Yangi yil muborak! ✨";
+  if (!initData) { main.innerHTML = '<div class="card"><h2>Telegram kerak</h2><p>Bu o‘yin faqat Telegram ichida ochiladi. Botdagi «O‘yinni ochish» tugmasini bosing.</p></div>'; return; }
+  if (ME && ME.teacher) return tab === "class" ? classTab() : tGame();
+  if (tab === "rank") return rank();
+  if (tab === "me") return meTab();
+  sGame();
+}
+const card = (e, h, p) => `<div class="card"><div class="big">${e}</div><h2 style="text-align:center">${h}</h2><p style="text-align:center">${p}</p></div>`;
+
+/* --- O'qituvchi --- */
+function tGame() {
+  const s = T.state;
+  if (s === "none") {
+    main.innerHTML = `<div class="card"><h2>Yangi o‘yin</h2><p>Mavzuni yozing, qiyinlik va vaqtni tanlang.</p><input id="tp" class="txt" maxlength="80" placeholder="Mavzu, masalan: 7-sinf fizika"><div class="chips" id="lv"></div><input id="sc" class="txt" type="number" min="5" max="120" value="20" placeholder="Soniya"><p style="margin:-2px 0 10px">Har bir savolga soniya (5 dan 120 gacha)</p><button class="main" id="mk">Kod yaratish</button></div>`;
+    ["Oson", "O‘rtacha", "Qiyin"].forEach((n, k) => { const b = document.createElement("button"); b.className = "chip" + (k === level ? " on" : ""); b.textContent = n; b.onclick = () => { level = k; [...$("#lv").children].forEach((c, j) => c.classList.toggle("on", j === k)); }; $("#lv").appendChild(b); });
+    $("#mk").onclick = async () => {
+      const topic = $("#tp").value, secs = $("#sc").value; clearTimeout(poll);
+      main.innerHTML = card("🎄", "Savollar tayyorlanmoqda", "10-40 soniya kuting...");
+      try { T = await api("create", { topic, level, secs }); } catch (e) { T = { state: "none" }; }
+      render(); loadT();
+    };
+  } else if (s === "lobby") {
+    main.innerHTML = `<div class="card"><p>O‘quvchilarga shu kodni ayting:</p><div class="code">${esc(T.code)}</div><p>${esc(T.topic)} · ${esc(T.level)} · ${T.n} ta savol · ${T.secs} soniya</p>${T.note ? `<p class="bad">${esc(T.note)}</p>` : ""}</div><div class="card"><h2>Qo‘shilganlar (${T.players.length})</h2><div class="list">${T.players.map((p) => `<div class="r"><span>${esc(p.name)}</span></div>`).join("") || "<p>Hali hech kim kirmadi.</p>"}</div></div><button class="main" id="go" ${T.players.length ? "" : "disabled"}>Boshlash</button>`;
+    $("#go").onclick = async () => { T = await api("start"); render(); };
+  } else if (s === "playing") {
+    const dn = T.players.filter((p) => p.done).length;
+    main.innerHTML = `<div class="card"><h2>O‘yin ketyapti</h2><p>${dn} / ${T.players.length} ta o‘quvchi tugatdi.</p><div class="list">${T.players.map((p) => `<div class="r"><span>${esc(p.name)} ${p.kicked ? '<span class="badge">chetlatildi</span>' : p.viol ? '<span class="badge">⚠ ' + p.viol + '</span>' : ""}</span><span>${p.done ? (p.kicked ? "—" : p.score + " ball") : p.i + " / " + T.n}</span></div>`).join("")}</div></div><button class="main" id="fn">Yakunlash va natijalar</button>`;
+    $("#fn").onclick = async () => { T = await api("finish"); render(); };
+  } else if (s === "done") {
+    main.innerHTML = `<div class="card"><h2>Natijalar</h2><div class="list">${T.ranking.map((r, i) => `<div class="r"><span>${r.kicked ? "🚫" : MED[i] || i + 1 + "."} ${esc(r.name)} ${r.viol && !r.kicked ? '<span class="badge">⚠ ' + r.viol + '</span>' : ""}${r.kicked ? '<span class="badge">chetlatildi</span>' : ""}</span><span>${r.kicked ? "—" : r.score + " ball · " + r.correct + "/" + T.n + " · " + fmt(r.ms) + " s" + (r.coins ? " · 🪙" + r.coins : "")}</span></div>`).join("")}</div></div><div class="card"><h2>Sinf statistikasi</h2><div class="pre" id="st"></div></div><button class="main" id="nw">Yangi o‘yin</button>`;
+    $("#st").textContent = T.stats; $("#nw").onclick = async () => { T = await api("reset"); render(); };
+  } else main.innerHTML = card("🎄", "Yuklanmoqda", "");
+}
+function classTab() {
+  const pend = RL.filter((x) => x.status === "pending"), ok = RL.filter((x) => x.status === "ok");
+  main.innerHTML = `<div class="card"><h2>Arizalar (${pend.length})</h2>${pend.map((x) => `<div class="r"><span>${esc(x.name)}</span><span><button class="mini okb" data-d="1" data-id="${x.id}">✔</button> <button class="mini nob" data-d="0" data-id="${x.id}">✖</button></span></div>`).join("") || "<p>Yangi ariza yo‘q.</p>"}</div><div class="card"><h2>Sinf (${ok.length})</h2>${ok.map((x) => `<div class="r"><span>${esc(x.name)}</span><button class="mini nob" data-rm="${x.id}">✖</button></div>`).join("") || "<p>Hali tasdiqlangan o‘quvchi yo‘q.</p>"}</div>`;
+  document.querySelectorAll("[data-d]").forEach((b) => (b.onclick = async () => { RL = (await api("decide", { id: b.dataset.id, ok: b.dataset.d === "1" })).list; render(); }));
+  document.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = async () => { RL = (await api("remove", { id: b.dataset.rm })).list; render(); }));
+}
+
+/* --- O'quvchi --- */
+function tLogin() {
+  return `<div class="card"><h2>O‘qituvchi</h2><input id="pw" class="txt" type="password" placeholder="Parol"><button class="main" id="tl">Kirish</button><p id="er" class="bad"></p></div>`;
+}
+function bindLogin() {
+  $("#tl").onclick = async () => { const r = await api("tlogin", { password: $("#pw").value }); if (r.teacher) { ME = await api("me"); tab = "game"; loadT(); } else $("#er").textContent = r.error; };
+}
+function applyForm(msg) {
+  main.innerHTML = `<div class="card"><h2>Sinfga ariza</h2><p>${msg || "Ism va familiyangizni yozing. O‘qituvchi tasdiqlagach o‘yinlarga kira olasiz."}</p><input id="nm" class="txt" maxlength="40" placeholder="Ism Familiya"><button class="main" id="ap">Ariza yuborish</button><p id="er" class="bad"></p></div><button class="link" id="tt">O‘qituvchi sifatida kirish</button>`;
+  $("#ap").onclick = async () => { const r = await api("apply", { name: $("#nm").value }); if (r.error) $("#er").textContent = r.error; else { ME = await api("me"); render(); } };
+  $("#tt").onclick = () => { main.innerHTML = tLogin(); bindLogin(); };
+}
+function sGame() {
+  if (!ME) { main.innerHTML = card("📡", "Ulanishda xato", "Internetni tekshiring."); return; }
+  const reg = ME.reg;
+  if (!reg) return applyForm();
+  if (reg.status === "no") return applyForm("Arizangiz rad etilgan. Ismingizni tekshirib, qayta yuborishingiz mumkin.");
+  if (reg.status === "pending") { main.innerHTML = card("⏳", "Ariza yuborildi", "O‘qituvchi tasdiqlashini kuting. Tasdiqlansa, botdan xabar keladi."); return; }
+  const s = S.state;
+  if (s === "loading") main.innerHTML = card("🎄", "Yuklanmoqda", "");
+  else if (s === "error") main.innerHTML = card("📡", "Ulanishda xato", "Oyna o‘zi qayta urinadi.");
+  else if (s === "none") enter("");
+  else if (s === "lobby") main.innerHTML = card("🎅", "Salom, " + esc(S.name) + "!", `O‘qituvchi o‘yinni boshlashini kutyapmiz. Hozir ${S.count} ta o‘yinchi qo‘shilgan. ${S.n} ta savol, har biriga ${S.secs} soniya.`);
+  else if (s === "ready") ready();
+  else if (s === "play") play();
+  else if (s === "waiting") main.innerHTML = card("🎁", "Javoblar qabul qilindi", "Natijalar o‘qituvchi o‘yinni yakunlagach chiqadi. To‘g‘ri yoki xato hozir ko‘rsatilmaydi.");
+  else if (s === "kicked") main.innerHTML = card("🚫", "Siz testdan chetlashtirildingiz", "To‘liq ekrandan ikki marta chiqdingiz. Natijangiz hisobga olinmaydi.");
+  else if (s === "done") {
+    const m = S.my;
+    main.innerHTML = `<div class="card"><div class="big">${MED[m.rank - 1] || "🎄"}</div><h2 style="text-align:center">Siz ${m.rank}-o‘rindasiz</h2><p style="text-align:center">${m.total} ta ishtirokchi ichida. ${m.score} ball, ${m.correct}/${S.n} ta to‘g‘ri.</p><div style="text-align:center">${m.coins ? `<span class="pill">🪙 ${m.coins} tanga yutdingiz!</span>` : S.viol ? '<span class="badge">To‘liq ekrandan chiqqaningiz uchun tanga berilmaydi</span>' : ""}</div><p style="text-align:center;margin-top:12px">Yangi yil muborak! 🎉 Batafsil: «Kabinet».</p></div>`;
+  }
+}
+function enter(err) {
+  main.innerHTML = `<div class="card"><h2>O‘yinga kirish</h2><p>${esc(reg0())}, o‘qituvchi bergan 5 xonali kodni yozing.</p><input id="cd" class="txt code-in" inputmode="numeric" maxlength="5" placeholder="•••••"><button class="main" id="go">Kirish</button><p id="er" class="bad">${err}</p></div>`;
+  $("#go").onclick = async () => { const r = await api("join", { code: $("#cd").value.trim() }); if (r.error) $("#er").textContent = r.error; else { S = r; render(); loadS(); } };
+}
+const reg0 = () => (ME && ME.reg ? ME.reg.name : "");
+function ready() {
+  main.innerHTML = `<div class="card"><div class="big">🎯</div><h2 style="text-align:center">Testga tayyormisiz?</h2><p>Test boshlanganda ekran to‘liq ekranga o‘tadi. Qoidalar:</p><p>• To‘liq ekrandan 1 marta chiqsangiz, tanga berilmaydi.<br>• 2 marta chiqsangiz, testdan chetlashtirilasiz.<br>• Savollar: ${S.n} ta, har biriga ${S.secs} soniya.</p>${note ? `<p class="bad">${esc(note)}</p>` : ""}<button class="main" id="bg">Boshlash</button></div>`;
+  $("#bg").onclick = async () => { note = ""; if (canFs()) { goFs(); armed = true; } try { S = await api("begin"); } catch (e) {} render(); if (S.state !== "play") loadS(); };
+}
+function play() {
+  const warn = S.viol ? `<div class="warn">⚠ Siz to‘liq ekrandan chiqdingiz. Bu o‘yinda tanga berilmaydi. Yana chiqsangiz, testdan chetlashtirilasiz.</div>` : "";
+  if (armed && canFs() && !isFs()) { main.innerHTML = warn + `<div class="card"><div class="big">⚠</div><h2 style="text-align:center">To‘liq ekranga qayting</h2><p style="text-align:center">Vaqt ketyapti. Davom etish uchun tugmani bosing.</p><button class="main" id="rf">To‘liq ekranga o‘tish</button></div>`; $("#rf").onclick = goFs; return; }
+  const end = Date.now() + S.left * 1000, total = S.secs * 1000;
+  main.innerHTML = warn + `<div class="card"><div class="row"><span class="pill">Savol ${S.i + 1} / ${S.n}</span><b id="t" style="font-size:22px">${Math.ceil(S.left)}</b></div><div class="bar"><i id="bar"></i></div><div class="q">${esc(S.q)}</div><div id="opts"></div></div>`;
+  const box = $("#opts"), btns = [];
+  S.o.forEach((t, k) => { const b = document.createElement("button"); b.className = "opt"; b.textContent = t; b.onclick = () => send(k, b, btns); box.appendChild(b); btns.push(b); });
+  tick = setInterval(() => { const l = Math.max(0, end - Date.now()); $("#bar").style.width = (l / total) * 100 + "%"; $("#t").textContent = Math.ceil(l / 1000); if (l <= 0) send(-1, null, btns); }, 100);
+}
+async function send(k, el, btns) {
+  if (sending) return; sending = true; clearInterval(tick);
+  btns.forEach((b) => (b.disabled = true)); if (el) el.classList.add("sel");
+  const i = S.i;
+  try { await sleep(350); S = await api("answer", { i, k }); } catch (e) { S = { state: "error" }; }
+  sending = false; render();
+  if (S.state !== "play") loadS();
+}
+function rank() {
+  if (S.state !== "done") { main.innerHTML = card("🏆", "Reyting", "Reyting o‘yin tugagach chiqadi."); return; }
+  main.innerHTML = '<div class="card"><h2>Eng yaxshilar</h2><div class="list">' + S.ranking.map((r, i) => `<div class="r ${r.me ? "me" : ""}"><span>${MED[i] || i + 1 + "."} ${esc(r.name)}</span><span>${r.score} ball${r.coins ? " · 🪙" + r.coins : ""}</span></div>`).join("") + "</div></div>";
+}
+function meTab() {
+  const nm = reg0();
+  let h = `<div class="card row"><div class="logo" style="background:#ffffff22">${esc(nm.slice(0, 1).toUpperCase() || "🎅")}</div><div style="flex:1"><h2 style="margin:0">${esc(nm || "Mehmon")}</h2><p style="margin:0">${S.code ? "Xona: " + S.code : "Hali o‘yinda emassiz"}</p></div></div>`;
+  if (S.state !== "done") h += '<div class="card"><p>Statistika o‘yin tugagach shu yerda chiqadi.</p></div>';
+  else {
+    const m = S.my;
+    h += `<div class="stat"><div><b>${m.rank}/${m.total}</b>O‘rin</div><div><b>${m.score}</b>Ball</div><div><b>${m.correct}/${S.n}</b>To‘g‘ri</div><div><b>${fmt(m.avgMs)} s</b>O‘rtacha vaqt</div></div>`;
+    h += '<div class="card"><h2>Javoblaringiz</h2>' + m.review.map((x, i) => `<div class="rv"><div>${i + 1}. ${esc(x.q)}</div><div class="${x.ok ? "good" : "bad"}">${x.ok ? "✔ To‘g‘ri: " + esc(x.right) : "✖ " + (x.chosen ? "Siz: " + esc(x.chosen) + ". " : "Vaqt tugadi. ") + "To‘g‘ri javob: " + esc(x.right)}</div></div>`).join("") + "</div>";
+  }
+  main.innerHTML = h;
+}
+render(); boot();
+</script>
+</body>
+</html>
